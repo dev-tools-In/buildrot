@@ -1,0 +1,713 @@
+[
+ {
+  "repo": "Adeel-Xtech/ADEEL-MD",
+  "sha": "53fd209d4159c00a45cb7bb7bdf64c26073d4576",
+  "path": "Dockerfile",
+  "line": 7,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:lts-buster"
+ },
+ {
+  "repo": "DaspawnW/vault-crd",
+  "sha": "9037143a6b0c570ae38f8e80fd7c805fd28876c6",
+  "path": "Dockerfile",
+  "line": 2,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "openjdk:17"
+ },
+ {
+  "repo": "DayBreak-u/chineseocr_lite",
+  "sha": "54a3df53af823f3bffdde9393d0c021b4f6d94cd",
+  "path": "Dockerfile",
+  "line": 10,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7.2.1511"
+ },
+ {
+  "repo": "DyogenIBENS/Agora",
+  "sha": "f9dd78faab145bacb1808ed468b37c3cfb84fadd",
+  "path": "Dockerfile",
+  "line": 6,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.7.7-slim"
+ },
+ {
+  "repo": "Helsinki-NLP/Opus-MT",
+  "sha": "e3c69562854ec0429bf33b2ca57805e9725a70db",
+  "path": "Dockerfile",
+  "line": 10,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "debian:buster"
+ },
+ {
+  "repo": "JJ/tests-python",
+  "sha": "d4cb3b786aad13b3f7c8f1d85f72195e99e4571b",
+  "path": "docker-compose.yml",
+  "line": 17,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "bitnami/logstash:latest"
+ },
+ {
+  "repo": "JupiterOne/starbase",
+  "sha": "a95877cb39f06d1a3041254a6e10abb65bc3efac",
+  "path": "Dockerfile",
+  "line": 17,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:18-buster-slim"
+ },
+ {
+  "repo": "Megapixel99/dissonance",
+  "sha": "ae50659abcc07123ae680b3180d0ce91f098a783",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14"
+ },
+ {
+  "repo": "Nault/Nault",
+  "sha": "7a6c13639808e58e3951097f368b7c19f15c59b0",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16"
+ },
+ {
+  "repo": "OpenVoiceOS/ovos-stt-plugin-whispercpp",
+  "sha": "8be889f5a4f9e17bc1408cb441abeca7f72de0cd",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "debian:buster-slim"
+ },
+ {
+  "repo": "Starchasers/up",
+  "sha": "8f34ca73626144a67cfbaaccad88d9546ca761cf",
+  "path": "Dockerfile",
+  "line": 1,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "openjdk:17-alpine"
+ },
+ {
+  "repo": "Tencent-RTC/TUIRoomKit",
+  "sha": "cfc6160f39c7fae01ab29947dbe3b117d359aedb",
+  "path": "Electron/example/vue3/Dockerfile",
+  "line": 8,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14.16"
+ },
+ {
+  "repo": "TencentBlueKing/bkunifylogbeat",
+  "sha": "c4e1db946cc64e29a69870302cfaad304419799d",
+  "path": "Dockerfile",
+  "line": 11,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "TykTechnologies/tyk-analytics-tests",
+  "sha": "bc124a606b9b37db5cc33b62e1909611ff73b14c",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14"
+ },
+ {
+  "repo": "VUEngine/VUEngine-Studio",
+  "sha": "997f0a501e2e900d8a1ca96a539656662458453d",
+  "path": "Dockerfile",
+  "line": 9,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16.14.2-buster"
+ },
+ {
+  "repo": "VictorMoni/ShopEasy",
+  "sha": "f598a2954f439e852fccd20bba7f65d08b75b7ff",
+  "path": "docker-compose.yml",
+  "line": 71,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "bitnami/kafka:latest"
+ },
+ {
+  "repo": "assetgraph/assetgraph-builder",
+  "sha": "ad04d8826f1cfb10bd061df7dff52d58897274cd",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14"
+ },
+ {
+  "repo": "badger-cash/badger",
+  "sha": "360208bf3b78eb22af9779b3b699be64e667174e",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:10.20.1-stretch"
+ },
+ {
+  "repo": "blocksights/blocksights-open-explorer",
+  "sha": "cbaaf4494fc60690e62b953230c9f91b7aba6904",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16"
+ },
+ {
+  "repo": "cartesi/docs",
+  "sha": "bbc957c45a4ca9fc9d18b2262661dca89b291729",
+  "path": "server/Dockerfile",
+  "line": 15,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16.17"
+ },
+ {
+  "repo": "cloudflare/workers-wasi",
+  "sha": "55d7dc2374f6ccf7a863127b4635de87f920b2e0",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "rust:slim-buster"
+ },
+ {
+  "repo": "cncf/radar",
+  "sha": "2ce7c9ee1a3ed7443565fbce13426a32d4c4204b",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14.16-slim"
+ },
+ {
+  "repo": "consiglionazionaledellericerche/parco-auto",
+  "sha": "33d87c79009a7e7a4d690563d00d05239c5206b8",
+  "path": "Dockerfile",
+  "line": 1,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "openjdk:8-jre-alpine"
+ },
+ {
+  "repo": "cvillaronga/SuiteCRM-MCP",
+  "sha": "add8887cdf400a4be5851256ef5ba24eb31c0cfa",
+  "path": "docker-compose.yml",
+  "line": 26,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "bitnami/suitecrm:latest"
+ },
+ {
+  "repo": "davezuch/purescript-ocelot",
+  "sha": "aee221e2afa5c0ac625d5437355a32b93e4dcdf3",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:stretch"
+ },
+ {
+  "repo": "dreignier/cg-brutaltester",
+  "sha": "d6bbeb3383cd2917edb6e63f39754ea59b33b5c6",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "debian:stretch"
+ },
+ {
+  "repo": "ebachelet/pyLIMA",
+  "sha": "c4fa053a0f1ac930880ca3dc16e777431c401292",
+  "path": "Dockerfile",
+  "line": 9,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "eea/climate-energy-frontend",
+  "sha": "e941b779dece3b9b23072de14da497b3f99e7737",
+  "path": "Dockerfile",
+  "line": 8,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16-slim"
+ },
+ {
+  "repo": "faroit/python_audio_loading_benchmark",
+  "sha": "cc3617ed12f4796b5e2991458c0752f19513b68c",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.6.8-stretch"
+ },
+ {
+  "repo": "flipp-oss/deimos",
+  "sha": "33e42b5dd02c20c8a1960840c38b1dc0c9a3e778",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "ruby:2.5.5-stretch"
+ },
+ {
+  "repo": "fyoorer/ShadowClone",
+  "sha": "0cccf975a5008782926d6b1767c386b5159d7db4",
+  "path": "Dockerfile_v0.2",
+  "line": 10,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.10-buster"
+ },
+ {
+  "repo": "gostor/gotgt",
+  "sha": "7f708d0cf94501c169846651ecf14812356eb96f",
+  "path": "Dockerfile",
+  "line": 9,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "debian:buster"
+ },
+ {
+  "repo": "greymd/teip",
+  "sha": "07a17777f135e3bdf1b3bf3776be0c01347a0829",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "rust:1.44.1-stretch"
+ },
+ {
+  "repo": "hapjs-platform/hapjs",
+  "sha": "805d9a389436cc55e144efe2c275ea82fbc1ff9c",
+  "path": "Dockerfile",
+  "line": 1,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "openjdk:8-slim"
+ },
+ {
+  "repo": "hashicorp-demoapp/payments",
+  "sha": "e8c288d320228bb536602fb443197768af764e10",
+  "path": "Dockerfile",
+  "line": 1,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "openjdk:12-alpine"
+ },
+ {
+  "repo": "hd-gmbh-dev/quick-microservice-rs",
+  "sha": "8d26a0693acdfd2bb78a6134cf274955716d6b09",
+  "path": "docker-compose.yml",
+  "line": 4,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "bitnami/redis:7.2"
+ },
+ {
+  "repo": "internetarchive/dweb-mirror",
+  "sha": "95ca851c7e3e78826507f739e820e309fb45fe58",
+  "path": "Dockerfile",
+  "line": 47,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14"
+ },
+ {
+  "repo": "iqlusioninc/tmkms",
+  "sha": "8178cb94b9940cb6cd033e1a3ff32b9c88cc9cb7",
+  "path": "Dockerfile",
+  "line": 32,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "jamamp/FloatplaneAPI",
+  "sha": "7385faf71b1c5bf34ff882c8e3a327312849c9d9",
+  "path": "Dockerfile",
+  "line": 2,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16"
+ },
+ {
+  "repo": "jhu-sheridan-libraries/mod-oriole",
+  "sha": "13e2e6d300cc07ef8e915e5b27662069eba1a528",
+  "path": "Dockerfile",
+  "line": 1,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "openjdk:8-jre"
+ },
+ {
+  "repo": "jimmy201602/webterminal",
+  "sha": "42a1f0d23fd765d4c0bc2738aab7da9c8986743f",
+  "path": "Dockerfile",
+  "line": 16,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.9.2-buster"
+ },
+ {
+  "repo": "joshuayuen99/TundraBot",
+  "sha": "52ecd26a81ab6fb032909054ba0c45cc2967f0ac",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16"
+ },
+ {
+  "repo": "liwanlei/FXTest",
+  "sha": "e3e0e1d139fabe22c654305d63412c53558a8c9b",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "megahertz/electron-log",
+  "sha": "7bedade9f7e255e8f8f8d7fdf87cbb52e9e074d0",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16.13.1-slim"
+ },
+ {
+  "repo": "meraki/adaptive-policy-ise-sync",
+  "sha": "6855cb88922a2ff89ee84bf8525ccc192646823e",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.7-buster"
+ },
+ {
+  "repo": "mozilla/frost",
+  "sha": "5e4bce438a4c2b27cf97989d4fd3462b3db2610b",
+  "path": "Dockerfile",
+  "line": 13,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.8-slim-buster"
+ },
+ {
+  "repo": "nteract/commuter",
+  "sha": "fb45198fbb63359af7afdfffdbca603df44ddd0f",
+  "path": "Dockerfile",
+  "line": 7,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:12-buster"
+ },
+ {
+  "repo": "oceanprotocol/provider",
+  "sha": "4cd244bc18565c0d7bf631f97b584cbd199f0d03",
+  "path": "Dockerfile",
+  "line": 10,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.8-slim-buster"
+ },
+ {
+  "repo": "omise/omise-python",
+  "sha": "1a3073c92fbabc4c459bce18cd7c534829b5c97f",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "debian:buster-slim"
+ },
+ {
+  "repo": "onecodex/finch-rs",
+  "sha": "183dff5385fbe8bd7644817af35f7cc47e2bbf1b",
+  "path": "Dockerfile",
+  "line": 18,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.7-slim-stretch"
+ },
+ {
+  "repo": "onflow/crypto",
+  "sha": "edfd9c256689f9f646090e456e44a10c50adf8d9",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "golang:1.20-buster"
+ },
+ {
+  "repo": "open-source-labs/Spearmint",
+  "sha": "514625cf1e494dc8356f661fbc42e280d37ec955",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16.13"
+ },
+ {
+  "repo": "pankajarm/keras-vision-app",
+  "sha": "e8de22b6c9fc639f83904e88198b5d8ebbf8119e",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.8-slim-buster"
+ },
+ {
+  "repo": "perfsonar/pscheduler",
+  "sha": "a933fe83965dddf543e90bd143b0ace210a46f66",
+  "path": "Dockerfile",
+  "line": 17,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "platelet-app/platelet",
+  "sha": "8b4614cf40693e5c4a75dd03fdace4bfc535e8cf",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16"
+ },
+ {
+  "repo": "plone/critical-css-cli",
+  "sha": "b2a83e51e78c4217b7d77567afd9bd420d0f22b6",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14"
+ },
+ {
+  "repo": "plone/guillotina",
+  "sha": "b20275903c132160735c175b2ea26183a70cca3c",
+  "path": "Dockerfile",
+  "line": 13,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.7.3-slim"
+ },
+ {
+  "repo": "prefeiturasp/SME-SIGPAE-Testes-API",
+  "sha": "2cadd82e255a36a4718dee47943177dc9c11e1e6",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:16"
+ },
+ {
+  "repo": "psarna/edgemail",
+  "sha": "f507f272808aa97f3a191765bac2ae3672fca4bd",
+  "path": "Dockerfile",
+  "line": 6,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "rust:slim-buster"
+ },
+ {
+  "repo": "razorlabs/occams",
+  "sha": "8a135f5126b52d810b9d6e17dcd8019f154160d0",
+  "path": "Dockerfile",
+  "line": 10,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.7.7-slim"
+ },
+ {
+  "repo": "sandflow/ttconv",
+  "sha": "43c292e0c30313835afa0d657b5d3de1e55020a9",
+  "path": "Dockerfile",
+  "line": 7,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.7-buster"
+ },
+ {
+  "repo": "sodiqscript111/analytics-backend-",
+  "sha": "156066c7200542a6c22a0eee40fcb62873a40e7b",
+  "path": "docker-compose.yml",
+  "line": 37,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "bitnami/kafka:3.7"
+ },
+ {
+  "repo": "tarantool/mkrepo",
+  "sha": "3a67d7f0b5aaae60b5540abcef33a5c357c94bfb",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "telatin/seqfu2",
+  "sha": "3f07b6eb1c96cf9cb671657f81f556aaf909226e",
+  "path": "Dockerfile",
+  "line": 5,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "debian:stretch-slim"
+ },
+ {
+  "repo": "tidb-incubator/tidis",
+  "sha": "279202dfd2a35a858d9b67309c0d331e55b08cbc",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7.6.1810"
+ },
+ {
+  "repo": "twilio/twilio-cli-test",
+  "sha": "c1bd0594a0b1a70290970d23cd99704f81fd3f89",
+  "path": "Dockerfile",
+  "line": 2,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14.0.0"
+ },
+ {
+  "repo": "ubiquity/uad-contracts",
+  "sha": "a826d54e37eae0eb1a5e33b527dcac42c33f8de8",
+  "path": "Dockerfile",
+  "line": 4,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "node:14.16.0"
+ },
+ {
+  "repo": "vendurehq/vendure-nx",
+  "sha": "346e5134336d8126e1d846bcb3472412b15b8240",
+  "path": "docker-compose.yml",
+  "line": 43,
+  "level": "broken",
+  "rule": "image-gone",
+  "image": "bitnami/redis:6.2"
+ },
+ {
+  "repo": "vesoft-inc/k6-plugin",
+  "sha": "d1482db2f4d55379de790f242bd9f0b7fc73ae29",
+  "path": "Dockerfile",
+  "line": 10,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "centos:7"
+ },
+ {
+  "repo": "wikimedia/wikilabels",
+  "sha": "84fce4fc04dd306435974544ae09f31f0536351a",
+  "path": "Dockerfile",
+  "line": 3,
+  "level": "broken",
+  "rule": "repository-gone",
+  "image": "python:3.5-slim-stretch"
+ },
+ {
+  "repo": "alfficcadenti/splinterlands-bot",
+  "sha": "6f9add16f6c9d56f588c9dfe0d6ff4640847c43b",
+  "path": "Dockerfile",
+  "line": 7,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "node:16.13.0-bullseye"
+ },
+ {
+  "repo": "aspose-words/Aspose.Words-for-Python-via-.NET",
+  "sha": "63a2dc102cfb3375473c29cd9a24a5cdfc49aa1a",
+  "path": "Dockerfile",
+  "line": 142,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "python:3.7-bullseye"
+ },
+ {
+  "repo": "bitfocus/companion-satellite",
+  "sha": "153e423f714164479ff1549364736d3db73abe11",
+  "path": "Dockerfile",
+  "line": 6,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "node:16-bullseye"
+ },
+ {
+  "repo": "clearview/rootspace",
+  "sha": "f72e2bbd644e2a86506246a7527500822ad38e31",
+  "path": "api/Dockerfile",
+  "line": 34,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "node:14-bullseye"
+ },
+ {
+  "repo": "eclipse-emfcloud/coffee-editor",
+  "sha": "b78acc0396ca5975ab6be6dc9a14da54d4c3729f",
+  "path": "Dockerfile",
+  "line": 6,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "node:16-bullseye"
+ },
+ {
+  "repo": "gjovanov/roomler",
+  "sha": "af5ef7505ae44756e7993568a4c725ea31385a2c",
+  "path": "Dockerfile",
+  "line": 24,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "node:14-bullseye-slim"
+ },
+ {
+  "repo": "m-lab/murakami",
+  "sha": "a7c4bfa73f282783fc3c105678abd0d5bfac0dd5",
+  "path": "Dockerfile",
+  "line": 6,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "golang:1.17-bullseye"
+ },
+ {
+  "repo": "plausible/website",
+  "sha": "7991b617a0d360607a86f428ec771f2cdf90063d",
+  "path": "Dockerfile",
+  "line": 9,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "ruby:3.0.7-slim-bullseye"
+ },
+ {
+  "repo": "rooteco/tweetscape",
+  "sha": "91fb23a5ee7f79cf453261b99bf7a69bfa7e76e6",
+  "path": "Dockerfile",
+  "line": 8,
+  "level": "likely",
+  "rule": "packages-gone",
+  "image": "node:16-bullseye-slim"
+ }
+]
