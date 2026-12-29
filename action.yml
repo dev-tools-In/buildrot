@@ -1,0 +1,20 @@
+name: buildrot
+description: Find Dockerfiles and compose files that no longer build or pull.
+author: Vijay Misal
+branding:
+  icon: box
+  color: red
+inputs:
+  paths:
+    description: Files or folders to check, separated by spaces
+    default: "."
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+      run: |
+        npm ci --omit=dev --ignore-scripts --silent --prefix "$GITHUB_ACTION_PATH"
+        read -ra paths <<< "$INPUT_PATHS"
+        node "$GITHUB_ACTION_PATH/bin/buildrot.js" "${paths[@]}"
