@@ -31,6 +31,15 @@ Stages that changed their apt sources (archive.debian.org, an edited sources.lis
 
 At least 90% of sampled `BROKEN` results from public repositories must be confirmed by a real `docker build` or `docker pull`. Otherwise the package is not published.
 
+Result on 2026-12-29, one finding per repository ([run](https://github.com/dev-tools-In/buildrot/actions/runs/52475111906), scripts on the `gate` branch):
+
+| Level | Sampled | Full build or pull failed as predicted | Other outcome |
+|---|---|---|---|
+| `BROKEN` | 70 | 63 (90%) | 7 failed earlier for an unrelated reason |
+| `LIKELY`, package files gone | 9 | 8 | 1 timed out |
+
+No `BROKEN` finding built successfully. For the 58 package repository findings, `apt-get update` or `yum install` was also run alone in the base image, and it failed all 58 times, including those 7. The sample came from searches for old base images, so it measures precision, not how common the problem is.
+
 ## Not in 0.1
 
 Helm charts, Kubernetes manifests, `.env` values in compose files, third-party apt repositories.
