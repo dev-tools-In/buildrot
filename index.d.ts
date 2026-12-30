@@ -19,9 +19,9 @@ export interface Result {
   unknown: Unknown[];
 }
 export interface Options {
-  ignore?: string[];
+  ignore?: string | string[];
   timeout?: number;
   concurrency?: number;
   fetch?: typeof fetch;
 }
-export function scan(paths?: string[], options?: Options): Promise<Result>;
+export function scan(paths?: string | string[], options?: Options): Promise<Result>;

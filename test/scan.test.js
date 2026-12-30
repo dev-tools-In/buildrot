@@ -20,7 +20,7 @@ function fake({ tags = {}, urls = {}, index = '' } = {}) {
       const v = urls[Object.keys(urls).find((k) => url.includes(k))] ?? 200;
       return typeof v === 'string' ? { status: 0, error: v } : { status: v };
     },
-    gunzip: async () => ({ status: 200, text: index }),
+    gunzip: async () => (typeof index === 'string' ? { status: 200, text: index } : index),
   };
 }
 async function run(files, net) {
@@ -98,6 +98,52 @@ test('CentOS needs a working control host before it is called broken', async () 
   const tags = { 'centos:7': 'a' };
   assert.deepEqual((await run(files, { tags, urls: { mirrorlist: 'ENOTFOUND' } })).short, ['Dockerfile:2 broken repository-gone']);
   assert.deepEqual((await run(files, { tags, urls: { mirrorlist: 'ENOTFOUND', vault: 'ENOTFOUND' } })).short, []);
+});
+
+test('a stage built on another stage has its own packages checked', async () => {
+  const index = 'Package: git\nFilename: pool/git.deb\n';
+  const r = await run({ Dockerfile: 'FROM debian:bullseye AS base\nRUN apt-get update && apt-get install -y curl\nFROM base\nRUN apt-get update && apt-get install -y git\n' },
+    { tags: { 'debian:bullseye': 'a' }, urls: { 'pool/git': 404 }, index });
+  assert.deepEqual(r.short, ['Dockerfile:4 likely packages-gone']);
+});
+
+test('a lookup that fails half way is unknown, not a pass', async () => {
+  const suite = await run({ Dockerfile: `FROM debian:bullseye\n${APT}` }, { tags: { 'debian:bullseye': 'a' }, index: { status: 0, error: 'ETIMEDOUT' } });
+  assert.match(suite.unknown[0].reason, /security package/);
+  const index = 'Package: curl\nFilename: pool/curl.deb\n';
+  const file = await run({ Dockerfile: `FROM debian:bullseye\n${APT}` }, { tags: { 'debian:bullseye': 'a' }, urls: { 'pool/curl': 'ETIMEDOUT' }, index });
+  assert.match(file.unknown[0].reason, /security package/);
+  const distro = await run({ Dockerfile: `FROM node:16\n${APT}` }, { tags: { 'node:16': 'x', 'node:16-buster': 429 } });
+  assert.match(distro.unknown[0].reason, /distro/);
+  const none = await run({ Dockerfile: `FROM debian:bullseye\n${APT}` }, { tags: { 'debian:bullseye': 'a' }, index: { status: 404 } });
+  assert.deepEqual(none.unknown, []);
+});
+
+test('an unreadable compose file is unknown', async () => {
+  const r = await run({ 'compose.yml': 'services:\n  a:\n    image: gone:1\n  a:\n    image: gone:2\n' });
+  assert.equal(r.unknown.length, 1);
+  assert.match(r.unknown[0].reason, /cannot read this file/);
+});
+
+test('a deleted digest gets a usable replacement', async () => {
+  const r = await run({ Dockerfile: 'FROM bitnami/kafka@sha256:abc\n', 'Dockerfile.b': 'FROM openjdk:17@sha256:abc\n' },
+    { tags: { 'bitnamilegacy/kafka:sha256:abc': 'l', 'eclipse-temurin:17-jdk': 't' } });
+  assert.match(r.findings[0].fix, /^use bitnamilegacy\/kafka@sha256:abc /);
+  assert.equal(r.findings[1].fix, 'use eclipse-temurin:17-jdk');
+});
+
+test('one path can be a string, and wrong options are refused', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'buildrot-'));
+  fs.writeFileSync(path.join(dir, 'Dockerfile'), 'FROM scratch\n');
+  assert.equal((await scan(dir)).files, 1);
+  assert.equal((await scan([dir], { ignore: path.join(dir, 'Dockerfile') })).files, 0);
+  fs.rmSync(dir, { recursive: true, force: true });
+  await assert.rejects(scan(null), /paths must be/);
+  await assert.rejects(scan([1]), /paths must be/);
+  await assert.rejects(scan([], { ignore: [1] }), /ignore must be/);
+  await assert.rejects(scan([], { concurrency: 0 }), /concurrency must be/);
+  await assert.rejects(scan([], { timeout: 'x' }), /timeout must be/);
+  assert.equal((await scan([], null)).files, 0);
 });
 
 test('net: token flow, retry and caching', async () => {

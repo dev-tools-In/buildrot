@@ -106,3 +106,52 @@ test('recognises file names', () => {
   for (const f of ['docker-compose.yml', 'compose.yaml', 'docker-compose.prod.yml']) assert.equal(kindOf(f), 'compose', f);
   for (const f of ['Dockerfile.dockerignore', 'Dockerfile.md', 'dockerfile.js', 'compose.js', 'dockerfiles.md', 'values.yaml']) assert.equal(kindOf(f), null, f);
 });
+
+test('reads the exec form, and skips comments inside a heredoc', () => {
+  const use = (t) => repositoryUse(steps(`FROM a\n${t}\n`), 'debian');
+  assert.equal(use('RUN ["apt-get", "update"]').line, 2);
+  assert.equal(use('RUN <<EOF\n# apt-get update\necho hi\nEOF'), null);
+  assert.equal(use('RUN <<EOF\n  # note\napt-get update\nEOF').line, 2);
+  assert.equal(use('RUN [ -f /x ] && apt-get update').line, 2);
+});
+
+test('a shift operator does not start a heredoc', () => {
+  assert.equal(parseDockerfile('FROM a\nRUN echo $((1<<n))\nFROM b\n').length, 2);
+  assert.equal(steps('FROM a\nRUN 3<<EOF cat\nFROM fake\nEOF\nRUN y\n').length, 2);
+});
+
+test('finds the escape directive after a syntax directive', () => {
+  assert.equal(parseDockerfile('# syntax=docker/dockerfile:1\n# escape=`\nFROM a\nRUN dir C:\\\nFROM b\n').length, 2);
+  assert.equal(parseDockerfile('# a comment\n# escape=`\nFROM a\nRUN x \\\nFROM b\n').length, 1);
+});
+
+test('rejects references with an empty or a second tag', () => {
+  assert.equal(parseImage('node:'), null);
+  assert.equal(parseImage('node:16:1'), null);
+});
+
+test('prints a digest when there is no tag', () => {
+  assert.equal(format(parseImage('bitnami/kafka@sha256:abc')), 'bitnami/kafka@sha256:abc');
+});
+
+test('CentOS 6 uses the same mirror list as 7 and 8', () => {
+  assert.equal(img('centos:6'), '6');
+  assert.equal(img('centos:centos6.10'), '6');
+  assert.equal(img('centos:5'), null);
+});
+
+test('compose files that cannot be read say so', () => {
+  assert.equal(typeof parseCompose('services:\n  a:\n    image: x\n  a:\n    image: y\n').error, 'string');
+  assert.equal(parseCompose('services:\n  a:\n    image: x\n').error, undefined);
+});
+
+test('long input does not freeze the parser', () => {
+  const start = Date.now();
+  repositoryUse(steps(`FROM a\nRUN apt-get ${'-o=a=b '.repeat(14)}install x\n`), 'debian');
+  repositoryUse(steps(`FROM a\nRUN ${'sed '.repeat(20000)}\n`), 'debian');
+  parseDockerfile(`FROM a\nRUN ${'--mount='.repeat(20000)}\n`);
+  let chain = 'FROM a AS s0\n';
+  for (let i = 1; i < 20000; i++) chain += `FROM s${i - 1} AS s${i}\n`;
+  assert.equal(reachable(parseDockerfile(chain)).size, 20000);
+  assert.ok(Date.now() - start < 1500, `took ${Date.now() - start} ms`);
+});

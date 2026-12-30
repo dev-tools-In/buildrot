@@ -26,7 +26,7 @@ async function replacementForTag(image, net) {
     const major = (/^(\d+)/.exec(image.tag) || [])[1];
     const base = major + (/jre/.test(image.tag) ? '-jre' : '-jdk');
     for (const tag of major ? (/alpine/.test(image.tag) ? [`${base}-alpine`, base] : [base]) : []) {
-      const next = { ...image, repo: 'library/eclipse-temurin', tag };
+      const next = { ...image, repo: 'library/eclipse-temurin', tag, digest: null };
       if (await exists(next, net)) return `use ${format(next)}`;
     }
   }
@@ -90,14 +90,25 @@ async function checkStage(stage, stages, image, at, context) {
   if (!repositoryUse(steps, distro ? distro.family : 'debian')) return;
   distro = distro || await distroFromDigest(image, net);
   if (!distro) return;
+  const own = new Set(stage.steps.map((s) => s.line));
+  if (distro.failed) {
+    const { line } = repositoryUse(steps, 'debian');
+    if (!own.has(line)) return;
+    state.checked++;
+    state.failed++;
+    return unknown({ ...at, line }, chain[0].image, 'could not find out which distro this image uses');
+  }
   const use = repositoryUse(steps, distro.family);
-  // A failure in a parent stage is reported there.
-  if (!stage.steps.some((s) => s.line === use.line)) return;
+  // A failure in a parent stage is reported there. Only the packages can differ here.
+  const inherited = !own.has(use.line);
+  const packages = use.packages.filter((p) => own.has(p.line));
+  if (inherited && (use.changed || !packages.length)) return;
   const where = { ...at, line: use.line };
   const label = distro.family === 'centos' ? `CentOS ${distro.codename}` : `${distro.family === 'debian' ? 'Debian' : 'Ubuntu'} ${distro.codename}`;
   const name = `${chain[0].image}${distro.hidden ? ` (${label})` : ''}`;
   if (use.changed) return unknown(where, name, 'package sources are changed in this stage');
   const gone = await repositoryGone(distro, net);
+  if (inherited && gone !== false) return;
   state.checked++;
   if (gone === null) { state.failed++; return unknown(where, name, `could not reach the ${label} package repository`); }
   const official = image.host === 'mcr.microsoft.com' || (image.host === 'docker.io' && image.repo.startsWith('library/'));
@@ -108,7 +119,12 @@ async function checkStage(stage, stages, image, at, context) {
     return;
   }
   if (distro.family !== 'debian') return;
-  const missing = await missingSecurityPackages(distro.codename, use.packages, net);
+  const { missing, failed } = await missingSecurityPackages(distro.codename, packages, net);
+  if (failed) {
+    state.checked++;
+    state.failed++;
+    unknown({ ...at, line: packages.length ? packages[0].line : use.line }, name, `could not check every ${label} security package`);
+  }
   if (!missing.length) return;
   const names = missing.map((p) => p.name);
   report({ ...at, line: missing[0].line, likely: at.likely || 'unless the image already has the newest version' }, 'packages-gone', name,
@@ -116,9 +132,17 @@ async function checkStage(stage, stages, image, at, context) {
     await replacementForDistro(image, distro, net));
 }
 
-async function scan(paths = ['.'], options = {}) {
+// A single path may be given as a string. Read as a list, it would be split into letters.
+function list(value, name) {
+  const items = typeof value === 'string' ? [value] : value;
+  if (!Array.isArray(items) || items.some((p) => typeof p !== 'string')) throw new TypeError(`${name} must be a path or an array of paths`);
+  return items;
+}
+
+async function scan(paths = ['.'], options) {
+  options = options || {};
   const net = options.net || createNet(options);
-  const files = findFiles(paths, options.ignore);
+  const files = findFiles(list(paths, 'paths'), list(options.ignore || [], 'ignore'));
   const findings = [];
   const unknowns = [];
   const state = { checked: 0, failed: 0 };
@@ -138,6 +162,7 @@ async function scan(paths = ['.'], options = {}) {
 
   await Promise.all(parsed.map(async ({ file, kind, data }) => {
     if (kind === 'compose') {
+      if (data.error) context.unknown({ file, line: data.line }, 'compose file', `cannot read this file (${data.error})`);
       await Promise.all(data.images.map((ref) => checkImage(ref, { file, line: ref.line }, context)));
       return;
     }

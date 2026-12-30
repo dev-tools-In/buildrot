@@ -14,7 +14,7 @@
 ## Checks
 
 1. **Image tag gone:** `FROM`, `COPY --from`, `RUN --mount=from=` and compose `image:`. Only well-known public registries can give `BROKEN`.
-2. **Package repository gone:** a stage runs `apt-get update` (or `yum`/`dnf install` on CentOS 7 and 8) and the suite's server answers 404 or no longer exists.
+2. **Package repository gone:** a stage runs `apt-get update` (or `yum`/`dnf install` on CentOS 6, 7 and 8) and the suite's server answers 404 or no longer exists.
 3. **Security pool gone:** the suite still answers, but the `.deb` files of the packages being installed return 404. `LIKELY`, because an already installed package is not downloaded.
 
 The distro comes from the tag (`buster`, `debian:10`, `ubuntu:23.04`). For official images without a codename, the image digest is compared with the `-<codename>` variants, so `node:16` is recognised as `buster`.
