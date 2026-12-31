@@ -65,7 +65,7 @@ Exit code `1` means something is broken, `2` means the check could not run. `LIK
 ## API
 
 ```js
-const { scan } = require('buildrot');
+import { scan } from 'buildrot';
 const { findings, unknown } = await scan(['.']);
 ```
 
